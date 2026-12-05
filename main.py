@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Entry for the make.fun bounty 'Sell a Comb to a Bald Man in One Line'.
+"""Sell an umbrella to a fish, in one line.
 
-Writes a single sales line, of at most 199 characters, to /output/entry.txt.
+The pitch names the product and its price, gives a reason
+to buy it now, and lands the laugh in the last few words.
 """
 
 import os
 
-ENTRY = "Fish, this $12 umbrella keeps you dry in any weather \u2014 buy it now, because even underwater, nobody likes a soggy fin."
+PRODUCT = "umbrella"
+PRICE = 12
+BUYER = "Fish"
+ENTRY = (
+    f"{BUYER}, this ${PRICE} {PRODUCT} is waterproof, windproof "
+    "and fin-approved — buy it now, because even a fish "
+    "hates a wet weekend."
+)
 
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
 
 
 if __name__ == "__main__":
